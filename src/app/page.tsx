@@ -20,7 +20,6 @@ import Services from '@/components/sections/Services';
 import Education from '@/components/sections/Education';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/layout/Footer';
-import { Analytics } from "@vercel/analytics/next"
 
 export default function HomePage() {
   return (

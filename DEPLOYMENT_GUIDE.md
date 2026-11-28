@@ -70,7 +70,10 @@ Before deploying, open **Project Settings > Environment Variables** in Vercel an
 > node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 > ```
 
-### Step 3: Deploy
+### Step 3: Enable Web Analytics
+In the Vercel project dashboard, open **Analytics** and enable **Web Analytics**. The app includes Vercel's Analytics component in the root layout, so page views across the site are tracked after deployment. Analytics data is not collected in local development.
+
+### Step 4: Deploy
 Click **Deploy**. Vercel will run `npm run build`. After deployment, open the Vercel URL and test the public site, contact form, and `/admin/login`.
 
 ---
@@ -88,6 +91,7 @@ Click **Deploy**. Vercel will run `npm run build`. After deployment, open the Ve
 ## 5. Post-Deployment Verification Checklist
 
 - [ ] Visit `https://yourdomain.com` — verify hero animations and theme rendering.
+- [ ] Open **Analytics** in the Vercel project dashboard and verify Web Analytics is enabled and receiving production page views.
 - [ ] Test section navigation: About, Skills, Experience, Projects, Services, Education, Contact.
 - [ ] Visit project detail pages: `/projects/schoolware-admin`, `/projects/janhit-chemist`, `/projects/crm-platform`.
 - [ ] Test the contact form with a sample inquiry — verify delivery to database.
