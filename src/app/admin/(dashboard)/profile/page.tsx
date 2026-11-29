@@ -10,6 +10,7 @@ import {
   Briefcase,
   Mail,
   FileText,
+  Upload,
   Plus,
   Trash2,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ export default function AdminProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingResume, setUploadingResume] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const fetchProfile = async () => {
@@ -66,6 +68,34 @@ export default function AdminProfilePage() {
       setStatusMessage({ type: 'error', text });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setUploadingResume(true);
+    setStatusMessage(null);
+
+    try {
+      const formData = new FormData();
+      formData.set('resume', file);
+      const res = await fetch('/api/admin/profile/resume', { method: 'POST', body: formData });
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.error || 'Failed to upload resume');
+      }
+
+      setProfile((current) => current ? { ...current, resume_url: result.resume_url } : current);
+      setStatusMessage({ type: 'success', text: 'Resume uploaded and updated successfully!' });
+      setTimeout(() => setStatusMessage(null), 4000);
+    } catch (err: unknown) {
+      const text = err instanceof Error ? err.message : 'Resume upload failed';
+      setStatusMessage({ type: 'error', text });
+    } finally {
+      setUploadingResume(false);
     }
   };
 
@@ -556,6 +586,17 @@ export default function AdminProfilePage() {
                 onChange={(e) => setProfile({ ...profile, resume_url: e.target.value })}
                 className="w-full px-4 py-2.5 rounded-xl bg-[#080B12]/80 border border-white/[0.08] text-white text-sm outline-none focus:border-violet-500"
               />
+              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/[0.1] text-slate-200 text-xs font-semibold hover:bg-white/[0.1] transition-colors cursor-pointer">
+                {uploadingResume ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                <span>{uploadingResume ? 'Uploading resume...' : 'Upload new PDF resume (max 10 MB)'}</span>
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  onChange={handleResumeUpload}
+                  disabled={uploadingResume}
+                  className="sr-only"
+                />
+              </label>
             </div>
           </div>
         </div>

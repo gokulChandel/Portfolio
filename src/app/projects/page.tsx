@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { getProjects } from '@/lib/data/store';
+import { getProfile, getProjects } from '@/lib/data/store';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ProjectCard from '@/components/projects/ProjectCard';
@@ -27,11 +27,11 @@ export default function ProjectsIndexPage() {
 }
 
 async function ProjectsIndexContent() {
-  const projects = await getProjects(true);
+  const [projects, profile] = await Promise.all([getProjects(true), getProfile()]);
 
   return (
     <div className="min-h-screen bg-[#080B12] text-[#F8FAFC]">
-      <Navbar />
+      <Navbar name={profile.name} />
 
       <main className="pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -68,7 +68,12 @@ async function ProjectsIndexContent() {
         </div>
       </main>
 
-      <Footer />
+      <Footer
+        name={profile.name}
+        title={profile.title}
+        linkedinUrl={profile.linkedin_url}
+        email={profile.email}
+      />
     </div>
   );
 }

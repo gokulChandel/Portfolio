@@ -98,7 +98,7 @@ export default function Footer({
                   </Link>
                 </li>
                 <li>
-                  <a href="/Gokul_Resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-violet-400 transition-colors">
+                  <a href="/api/resume/download" className="hover:text-violet-400 transition-colors">
                     Curriculum Vitae
                   </a>
                 </li>

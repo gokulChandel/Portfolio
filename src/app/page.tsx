@@ -66,7 +66,7 @@ async function PortfolioHomeContent() {
       </div>
 
       {/* Sticky Top Navigation */}
-      <Navbar resumeUrl={profile.resume_url} name={profile.name} />
+      <Navbar name={profile.name} />
 
       {/* Main Sections */}
       <main className="relative z-10 isolate flex flex-col">

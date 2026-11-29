@@ -10,7 +10,7 @@ import {
   Cpu,
   Sparkles,
 } from 'lucide-react';
-import { getProjectBySlug, getProjects } from '@/lib/data/store';
+import { getProfile, getProjectBySlug, getProjects } from '@/lib/data/store';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
@@ -69,7 +69,7 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
 
 async function ProjectDetailContent({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const [project, profile] = await Promise.all([getProjectBySlug(slug), getProfile()]);
 
   if (!project) {
     notFound();
@@ -77,7 +77,7 @@ async function ProjectDetailContent({ params }: ProjectPageProps) {
 
   return (
     <div className="min-h-screen bg-[#080B12] text-[#F8FAFC]">
-      <Navbar />
+      <Navbar name={profile.name} />
 
       <main className="pt-28 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -239,7 +239,12 @@ async function ProjectDetailContent({ params }: ProjectPageProps) {
         </div>
       </main>
 
-      <Footer />
+      <Footer
+        name={profile.name}
+        title={profile.title}
+        linkedinUrl={profile.linkedin_url}
+        email={profile.email}
+      />
     </div>
   );
 }

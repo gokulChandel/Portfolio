@@ -21,6 +21,7 @@ import {
 
 interface ShellProps {
   children: React.ReactNode;
+  adminEmail: string;
 }
 
 const NAV_ITEMS = [
@@ -34,7 +35,7 @@ const NAV_ITEMS = [
   { label: 'Site Settings', href: '/admin/settings', icon: Settings },
 ];
 
-export default function AdminDashboardShell({ children }: ShellProps) {
+export default function AdminDashboardShell({ children, adminEmail }: ShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -179,7 +180,7 @@ export default function AdminDashboardShell({ children }: ShellProps) {
               <div className="w-7 h-7 rounded-full bg-violet-600/30 border border-violet-500/50 flex items-center justify-center font-bold text-violet-300 text-xs">
                 GC
               </div>
-              <span className="text-xs font-mono text-slate-300">admin@gokulchandel.dev</span>
+              <span className="text-xs font-mono text-slate-300">{adminEmail}</span>
             </div>
           </div>
         </header>

@@ -9,6 +9,7 @@ This guide explains how to use the built-in Content Management System (CMS) to m
 - **Login URL**: `/admin/login`
 - **Dashboard URL**: `/admin`
 - **Credentials**: Set `ADMIN_EMAIL`, a unique `ADMIN_PASSWORD` (at least 16 characters), and a random `ADMIN_SESSION_SECRET` (at least 32 characters) in `.env.local`.
+- **Changing the admin email**: Update `ADMIN_EMAIL`, restart the development server (or redeploy), then sign in again. This login email appears in the admin dashboard; public contact details remain managed separately in Profile Management.
 
 Sessions are protected with `httpOnly` secure cookies and authenticated with cryptographic HMAC signing.
 
@@ -27,7 +28,7 @@ Manage all personal and professional identity fields:
 - **Personal Details**: Full name, title (e.g. *Full Stack Developer*), headline subtitle, and introductory bio.
 - **Employment Information**: Current company (*Parkhya Solutions Pvt. Ltd.*), years of experience (*2+*), and availability status indicator.
 - **Contact Channels**: Professional email address, physical location, and LinkedIn URL.
-- **Resume Location**: Path to your active PDF file (defaults to `/Gokul_Resume.pdf`).
+- **Resume Location**: Edit the active resume path or URL, or upload a PDF (up to 10 MB). Uploading updates the resume link used by the public portfolio.
 - Click **Save Profile** at the top right to persist updates immediately.
 
 ### C. Technical Skills Management (`/admin/skills`)
@@ -82,4 +83,4 @@ Manage all personal and professional identity fields:
 
 1. **Keep slugs clean**: When adding projects, use lowercase alphanumeric characters with hyphens (e.g., `real-time-chat-engine`).
 2. **Review incoming inquiries weekly**: Mark inquiries as *Resolved* once contacted to keep the inbox clean.
-3. **Keep resume PDF updated**: Replace `public/Gokul_Resume.pdf` or upload the new version and update the URL in **Profile Management**.
+3. **Keep resume PDF updated**: Upload the new PDF in **Profile Management**. With Supabase enabled, configure `SUPABASE_SERVICE_ROLE_KEY`; local mode saves the file as `public/Gokul_Resume.pdf`.

@@ -202,8 +202,7 @@ export default function Hero({ profile, skills }: HeroProps) {
               </Link>
 
               <a
-                href={profile.resume_url}
-                download="Download_Resume.pdf"
+                href="/api/resume/download"
                 onClick={() => triggerConfetti()}
                 className="hero-action inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm transition-all hover:-translate-y-0.5 cursor-pointer"
               >

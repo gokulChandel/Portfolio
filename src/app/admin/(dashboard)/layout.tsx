@@ -1,7 +1,7 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
-import { verifyAdminSession } from '@/lib/auth';
+import { getAdminEmail, verifyAdminSession } from '@/lib/auth';
 import AdminDashboardShell from '@/components/admin/AdminDashboardShell';
 
 export const instant = false;
@@ -18,5 +18,5 @@ export default async function AdminLayout({
     redirect('/admin/login');
   }
 
-  return <AdminDashboardShell>{children}</AdminDashboardShell>;
+  return <AdminDashboardShell adminEmail={getAdminEmail()}>{children}</AdminDashboardShell>;
 }

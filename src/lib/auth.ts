@@ -15,6 +15,10 @@ const INSECURE_SESSION_SECRETS = new Set([
   'super-secret-admin-session-encryption-key-min-32-chars',
 ]);
 
+export function getAdminEmail(): string {
+  return ADMIN_EMAIL ?? '';
+}
+
 interface SessionData {
   email: string;
   role: string;

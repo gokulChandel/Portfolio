@@ -7,7 +7,6 @@ import ThemeToggle from './ThemeToggle';
 import { triggerConfetti } from '@/components/ui/ConfettiBurst';
 
 interface NavbarProps {
-  resumeUrl?: string;
   name?: string;
 }
 
@@ -20,7 +19,7 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '/#contact' },
 ];
 
-export default function Navbar({ resumeUrl = '/Gokul_Resume.pdf', name = 'Gokul Chandel' }: NavbarProps) {
+export default function Navbar({ name = 'Gokul Chandel' }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -104,8 +103,7 @@ export default function Navbar({ resumeUrl = '/Gokul_Resume.pdf', name = 'Gokul 
             <ThemeToggle />
 
             <a
-              href={resumeUrl}
-              download="Download_Resume.pdf"
+              href="/api/resume/download"
               onClick={() => triggerConfetti()}
               className="site-resume-button hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all hover:-translate-y-0.5 cursor-pointer"
             >
@@ -152,8 +150,7 @@ export default function Navbar({ resumeUrl = '/Gokul_Resume.pdf', name = 'Gokul 
 
           <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
             <a
-              href={resumeUrl}
-              download="Download_Resume.pdf"
+              href="/api/resume/download"
               onClick={() => {
                 triggerConfetti();
                 setMobileMenuOpen(false);
