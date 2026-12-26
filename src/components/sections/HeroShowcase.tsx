@@ -104,23 +104,7 @@ export default function HeroShowcase({
         </span>
       </button>
 
-      <div className="hero-showcase-stats mt-4 grid grid-cols-3 gap-2.5 w-full max-w-[420px]">
-        <div className="hero-stat-card p-3 rounded-2xl bg-[#111827]/70 border border-white/[0.08] backdrop-blur-md flex flex-col justify-center items-center text-center">
-          <Layers className="h-4 w-4 text-violet-400 mb-1" />
-          <span className="text-xs font-semibold text-white">{experienceYears} Years</span>
-          <span className="text-[10px] text-slate-400 font-mono">Experience</span>
-        </div>
-        <div className="hero-stat-card p-3 rounded-2xl bg-[#111827]/70 border border-white/[0.08] backdrop-blur-md flex flex-col justify-center items-center text-center">
-          <Database className="h-4 w-4 text-cyan-400 mb-1" />
-          <span className="text-xs font-semibold text-white">3 Platforms</span>
-          <span className="text-[10px] text-slate-400 font-mono">Production</span>
-        </div>
-        <div className="hero-stat-card p-3 rounded-2xl bg-[#111827]/70 border border-white/[0.08] backdrop-blur-md flex flex-col justify-center items-center text-center">
-          <Network className="h-4 w-4 text-emerald-400 mb-1" />
-          <span className="text-xs font-semibold text-white">{currentCompany}</span>
-          <span className="text-[10px] text-slate-400 font-mono">Current Org</span>
-        </div>
-      </div>
+
     </div>
   );
 }
